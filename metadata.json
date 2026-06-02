@@ -1,0 +1,6 @@
+{
+  "name": "Knowledge Dungeon Academy",
+  "description": "An interactive dungeon-style learning game where players explore courses as dungeon branches, defeat bosses, track analytics, and team up with companions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

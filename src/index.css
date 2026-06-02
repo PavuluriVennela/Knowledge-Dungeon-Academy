@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@500;700;800&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Syne", font-sans, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
+
+  /* Colorful Mixed Cosmic Indigo & Violet Colorway */
+  --color-slate-950: #070318;
+  --color-slate-900: #0e072b;
+  --color-slate-850: #160b3d;
+  --color-slate-800: #231252;
+  --color-slate-700: #321a6a;
+  --color-slate-600: #49288f;
+  --color-slate-500: #7044cc;
+  --color-slate-400: #a282f0;
+
+  /* Colorful Magic Active Indicators (Mixing Rose Pink and Electric Fuchsia) */
+  --color-indigo-950: #1d0322;
+  --color-indigo-900: #36063b;
+  --color-indigo-800: #550a5d;
+  --color-indigo-700: #7b1285;
+  --color-indigo-650: #a11ea8;
+  --color-indigo-600: #c026ca;
+  --color-indigo-505: #f472b6;
+  --color-indigo-500: #ec4899;
+  --color-indigo-450: #fbcfe8;
+  --color-indigo-400: #f472b6;
+  --color-indigo-305: #fdf2f8;
+  --color-indigo-300: #fce7f3;
+  --color-indigo-200: #fbcfe8;
+}
+
+/* Custom gorgeous archive scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #04020a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b1333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #291e4a;
+}
+
+/* Global utility classes to inject the beautiful ambient atmosphere */
+.bg-elegant-radial {
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(236, 72, 153, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.3) 0%, transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.18) 0%, transparent 35%),
+    linear-gradient(135deg, #0a0421 0%, #03081e 50%, #15021c 100%);
+  background-attachment: fixed;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(#c084fc 0.4px, transparent 0.4px);
+  background-size: 24px 24px;
+}
+
+.relic-glow {
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.2);
+}
+
+.epic-glow-emerald {
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.25);
+}
+
+.epic-glow-indigo {
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.25);
+}

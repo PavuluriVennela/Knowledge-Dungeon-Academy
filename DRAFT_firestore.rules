@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net (Zero Trust Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable global helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Comprehensive Player Profile structural validator
+    function isValidPlayer(data) {
+      return data.keys().hasAll(['userId', 'username', 'guildClass', 'avatar', 'title', 'level', 'xp', 'gold', 'hp'])
+        && data.userId is string && data.userId.size() <= 128
+        && data.username is string && data.username.size() <= 100
+        && data.guildClass is string && data.guildClass.size() <= 100
+        && data.avatar is string && data.avatar.size() <= 20
+        && data.title is string && data.title.size() <= 100
+        && data.level is int && data.level >= 1
+        && data.xp is int && data.xp >= 0
+        && data.gold is int && data.gold >= 0
+        && data.hp is int && data.hp >= 0
+        && data.maxHp is int && data.maxHp >= 0
+        && data.unlockedLevels is list && data.unlockedLevels.size() <= 100
+        && data.completedLevels is list && data.completedLevels.size() <= 100
+        && data.weakAreas is list && data.weakAreas.size() <= 50
+        && data.strongAreas is list && data.strongAreas.size() <= 50
+        && data.inventory is list && data.inventory.size() <= 100
+        && data.badges is list && data.badges.size() <= 100
+        && data.courseProgress is map;
+    }
+
+    // Players collection rules
+    match /players/{userId} {
+      allow get: if isOwner(userId);
+      
+      allow create: if isOwner(userId) 
+        && isValidId(userId)
+        && isValidPlayer(incoming());
+        
+      allow update: if isOwner(userId)
+        && isValidPlayer(incoming())
+        // Invariant: userId and original credentials structure cannot be hacked or changed
+        && incoming().userId == existing().userId;
+        
+      allow delete: if isOwner(userId);
+    }
+  }
+}

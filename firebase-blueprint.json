@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "Player Profile",
+      "description": "Stores current stats, progression, inventory, badges, and credentials of the scribe mage",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique identifiers bound to authentication session"
+        },
+        "username": {
+          "type": "string",
+          "description": "Customizable chosen handle of the apprentice coder"
+        },
+        "guildClass": {
+          "type": "string",
+          "description": "Magical class affinity"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Aesthetic icon glyph identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Honorary rank or academic title in the archives"
+        },
+        "lastLogin": {
+          "type": "string",
+          "description": "Human-readable timestamp of the last scribe session"
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current archive experience level of the Scribe"
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Accumulated system comprehension experience points"
+        },
+        "xpToNextLevel": {
+          "type": "integer",
+          "description": "Experience needed to reach the succeeding level"
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Unspent gold coins retrieved from corridors"
+        },
+        "hp": {
+          "type": "integer",
+          "description": "Comprehension stamina levels (health)"
+        },
+        "maxHp": {
+          "type": "integer",
+          "description": "Peak baseline health threshold"
+        },
+        "questionsAnswered": {
+          "type": "integer",
+          "description": "Total equations faced"
+        },
+        "correctAnswers": {
+          "type": "integer",
+          "description": "Total formulas decrypted successfully"
+        },
+        "consecutiveCorrect": {
+          "type": "integer",
+          "description": "Peak current streak of error-free processing"
+        },
+        "weakAreas": {
+          "type": "array",
+          "description": "Areas diagnosed as unstable compiler sectors"
+        },
+        "strongAreas": {
+          "type": "array",
+          "description": "Sectors where high clearance mastery is attained"
+        },
+        "unlockedLevels": {
+          "type": "array",
+          "description": "Corridor levels cleared and unlocked"
+        },
+        "completedLevels": {
+          "type": "array",
+          "description": "Ids of completely dominated levels"
+        },
+        "courseProgress": {
+          "type": "object",
+          "description": "Course map mapping course-id to progress level indices"
+        },
+        "difficultyMultiplier": {
+          "type": "number",
+          "description": "Dynamic cognitive difficulty feedback amplifier"
+        },
+        "inventory": {
+          "type": "array",
+          "description": "List of active magic nodes, scrolls, and shields currently held"
+        },
+        "badges": {
+          "type": "array",
+          "description": "Unlocked achievements in the Academic Hall"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last synchronization timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "username",
+        "guildClass",
+        "avatar",
+        "title",
+        "level",
+        "xp",
+        "gold",
+        "hp"
+      ]
+    }
+  },
+  "firestore": {
+    "players/{userId}": {
+      "schema": "PlayerProfile",
+      "description": "Main document containing the user stats and system diagnostics to assure full shared state locking"
+    }
+  }
+}
